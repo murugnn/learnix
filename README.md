@@ -189,7 +189,13 @@ Learnix turns exam stress into smart study strategies—helping students prepare
 
 ## 🖼️ Screenshots
 
-*(Add your project screenshots here)*
+<img width="1600" height="886" alt="image" src="https://github.com/user-attachments/assets/81a7b3ce-48d8-4b7e-ac53-553e780c5368" />
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/aff6129e-ffca-4afa-9116-fdd8ee6589fc" />
+
+<img width="1600" height="896" alt="image" src="https://github.com/user-attachments/assets/03dc13dc-f3ea-4ca1-a59b-7b9e9021d350" />
+
+<img width="1600" height="880" alt="image" src="https://github.com/user-attachments/assets/34e661ab-7705-4110-9360-c6b4f847ee0b" />
 
 ---
 
