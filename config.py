@@ -16,9 +16,11 @@ SEARCH_CONFIG = {
     'max_top_k': 100,
 }
 
-# API Configuration
 API_CONFIG = {
-    'cors_origins': ['*'],
+    'cors_origins': [
+        'http://localhost:3000', # The origin of your frontend
+        'http://127.0.0.1:3000' # Sometimes browsers use this loopback address
+    ],
     'max_query_length': 500,
 }
 

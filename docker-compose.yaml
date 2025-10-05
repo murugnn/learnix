@@ -1,0 +1,33 @@
+services:
+  backend:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    volumes:
+      # We still use volumes for the backend to persist data and models
+      - ./exam_data:/app/exam_data:ro
+      - ./pdf_files:/app/pdf_files:ro
+      - chroma_data:/app/chroma_db
+      - model_cache:/app/cache
+    
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # This is the KEY CHANGE. The browser understands localhost.
+        NEXT_PUBLIC_API_URL: http://localhost:5000
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Also change it here for consistency.
+      - NEXT_PUBLIC_API_URL=http://localhost:5000
+    depends_on:
+      - backend
+
+volumes:
+  chroma_data:
+  model_cache:
