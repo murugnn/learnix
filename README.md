@@ -63,74 +63,126 @@ The platform is not a shortcut for passing exams—it’s a comprehensive study 
 
 ---
 
-### 🔧 Backend Setup
+### Method 1: Running with Docker (Recommended)
 
-```bash
-# Clone the backend repository
-git clone <your-backend-repository-url>
-cd <backend-folder-name>
+This is the simplest way to get the full application running, as it handles all dependencies and configuration for you.
 
-# Create and activate a virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+#### Prerequisites
 
-# Install dependencies
-pip install -r requirements.txt
+- [Docker](https://www.docker.com/get-started) installed on your system.
+- [Docker Compose](https://docs.docker.com/compose/install/) (included with Docker Desktop).
 
-# Create the environment file
-touch .env
-```
+#### Instructions
 
-Now, edit the `.env` file to include your Groq API key, which you can get for free from the [Groq Console](https://console.groq.com/keys).
+1.  **Clone the Repository:**
+    ```bash
+    git clone https://github.com/murugnn/learnix.git
+    cd learnix
+    ```
 
-Your `.env` should contain:
+2.  **Create the Environment File:**
+    The application needs a Groq API key for the AI Tutor.
+    - Create a file named `.env` in the root of the project.
+    - Add your Groq API key, which you can get for free from the [Groq Console](https://console.groq.com/keys).
 
-```env
-GROQ_API_KEY="gsk_...YOUR_API_KEY_HERE"
-```
+    ```env
+    # .env
+    GROQ_API_KEY="gsk_...YOUR_SECRET_GROQ_API_KEY"
+    ```
 
----
+3.  **Build and Run with Docker Compose:**
+    From the root of the `learnix` directory, run this single command to build and start both the backend and frontend services.
 
-### 🎨 Frontend Setup
+    ```bash
+    docker-compose up --build -d
+    ```
 
-```bash
-# In a separate terminal, clone the frontend repository
-git clone <your-frontend-repository-url>
-cd <frontend-folder-name>
-
-# Install frontend dependencies
-npm install
-```
-
----
-
-## 🚀 Running the App
-
-You will need **two separate terminals**: one for the backend and one for the frontend.
+4.  **Access the Application:**
+    Once the containers are running, the application is live:
+    - **Frontend:** `http://localhost:3000`
+    - **Backend API:** `http://localhost:5000`
 
 ---
 
-### ▶️ Start Backend
+### Method 2: Manual Local Setup (Without Docker)
 
-```bash
-# In your backend directory, with the virtual environment active
-python run_server.py
-```
+Follow these steps if you want to run the backend and frontend servers on your host machine directly.
 
-> The backend server will run on `http://localhost:5000`.
+#### Prerequisites
 
----
+- [Python](https://www.python.org/downloads/) (version 3.10 or newer recommended).
+- [Node.js](https://nodejs.org/) (version 18 or newer recommended).
+- [pnpm](https://pnpm.io/installation) (as the project uses `pnpm`).
 
-### ▶️ Start Frontend
+#### Step 1: Backend Setup
 
-```bash
-# In your frontend directory
-npm run dev
-```
+You will need one terminal for the backend.
 
-> The frontend development server will run on `http://localhost:3000`.
+1.  **Clone the Repository (if you haven't already):**
+    ```bash
+    git clone https://github.com/murugnn/learnix.git
+    cd learnix
+    ```
 
----
+2.  **Create and Activate a Python Virtual Environment:**
+    ```bash
+    # Create the virtual environment
+    python -m venv venv
+    
+    # Activate it (on macOS/Linux)
+    source venv/bin/activate
+    
+    # On Windows, use:
+    # venv\Scripts\activate
+    ```
+
+3.  **Install Backend Dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+4.  **Create the Environment File:**
+    - Create a file named `.env` in the root of the project.
+    - Add your Groq API key:
+    ```env
+    # .env
+    GROQ_API_KEY="gsk_...YOUR_SECRET_GROQ_API_KEY"
+    ```
+
+#### Step 2: Frontend Setup
+
+You will need a **second, separate terminal** for the frontend.
+
+1.  **Navigate to the Frontend Directory:**
+    From the project's root (`learnix`), navigate into the `frontend` folder.
+    ```bash
+    cd frontend
+    ```
+
+2.  **Install Frontend Dependencies:**
+    ```bash
+    pnpm install
+    ```
+
+#### Step 3: Running the Application
+
+Now, start both servers in their respective terminals.
+
+1.  **Start the Backend Server:**
+    In your first terminal (the one in the project's root with the Python venv activated), run:
+    ```bash
+    python run_server.py
+    ```
+    *The backend will now be running at `http://localhost:5000`.*
+
+2.  **Start the Frontend Server:**
+    In your second terminal (the one in the `frontend` directory), run:
+    ```bash
+    pnpm run dev
+    ```
+    *The frontend will now be running at `http://localhost:3000`.*
+
+You can now access the application by opening `http://localhost:3000` in your browser.
 
 ## 📚 Project Documentation
 
