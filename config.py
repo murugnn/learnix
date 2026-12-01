@@ -2,6 +2,23 @@
 Configuration file for the Learnix Engine.
 Adjust these settings based on your deployment needs.
 """
+import os
+
+# Supabase Configuration — use a function to read env vars lazily
+# (so it works even if config.py is imported before load_dotenv() is called)
+def get_supabase_config():
+    return {
+        'url': os.getenv('SUPABASE_URL'),
+        'key': os.getenv('SUPABASE_SERVICE_KEY') or os.getenv('SUPABASE_KEY'),
+        'storage_bucket': 'question-papers',
+    }
+
+# Keep a static reference for backward compatibility (updated after load_dotenv)
+SUPABASE_CONFIG = {
+    'url': None,
+    'key': None,
+    'storage_bucket': 'question-papers',
+}
 
 # Model Configuration
 MODEL_CONFIG = {
@@ -19,7 +36,8 @@ SEARCH_CONFIG = {
 API_CONFIG = {
     'cors_origins': [
         'http://localhost:3000', # The origin of your frontend
-        'http://127.0.0.1:3000' # Sometimes browsers use this loopback address
+        'http://127.0.0.1:3000', # Sometimes browsers use this loopback address
+        'http://localhost:3001', # Backup port if 3000 is taken
     ],
     'max_query_length': 500,
 }

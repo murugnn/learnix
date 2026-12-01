@@ -105,6 +105,67 @@ class ExamAnalyzer:
             if processed_question['question']:
                 self.questions_data.append(processed_question)
 
+    def load_from_database(self, university_code: str = None, level: str = None) -> None:
+        """
+        Load questions from Supabase database instead of JSON files.
+        Converts DB rows into the same internal format used by load_json_files().
+        """
+        try:
+            import db as database
+        except ImportError:
+            logger.error("db module not available. Cannot load from database.")
+            return
+
+        if not database.is_database_available():
+            logger.warning("Database not available. Use load_json_files() instead.")
+            return
+
+        logger.info(f"Loading questions from database (university={university_code}, level={level})")
+        db_questions = database.get_all_questions_for_university(university_code, level)
+
+        if not db_questions:
+            logger.warning("No questions found in database.")
+            return
+
+        for idx, q in enumerate(db_questions):
+            processed_question = {
+                'id': q.get('id', f"db_{idx}"),
+                'question': q.get('question_text', '').strip(),
+                'topic': q.get('topic', 'Untagged').strip(),
+                'marks': int(q.get('marks', 0)),
+                'module': q.get('module', 'Unknown'),
+                'course_code': q.get('subject_code', 'Unknown').upper().replace(' ', ''),
+                'source_file': f"paper_{q.get('paper_id', 'unknown')}"
+            }
+            if processed_question['question']:
+                self.questions_data.append(processed_question)
+
+        self.data_hash = self._generate_data_hash()
+        logger.info(f"Successfully loaded {len(self.questions_data)} questions from database")
+
+    def load_data(self, folder_path: str = None, university_code: str = None, level: str = None) -> None:
+        """
+        Smart data loading entry point.
+        - If Supabase is configured → load from database
+        - Otherwise → fall back to JSON files from folder_path
+        """
+        try:
+            import db as database
+            if database.is_database_available():
+                logger.info("Supabase detected — loading from database.")
+                self.load_from_database(university_code, level)
+                if self.questions_data:
+                    return
+                logger.warning("Database returned no questions. Falling back to JSON files.")
+        except ImportError:
+            logger.info("db module not available. Using JSON files.")
+
+        if folder_path:
+            self.load_json_files(folder_path)
+        else:
+            logger.error("No data source available. Provide folder_path or configure Supabase.")
+
+
     # --- Caching and Embedding ---
     def _generate_data_hash(self) -> str:
         import hashlib
